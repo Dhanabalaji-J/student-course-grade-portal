@@ -1,0 +1,9 @@
+# Compiled Java files
+*.class
+
+# External JDBC driver JAR (too large / better downloaded separately)
+lib/
+
+# IDE / OS files
+.vscode/
+.DS_Store
