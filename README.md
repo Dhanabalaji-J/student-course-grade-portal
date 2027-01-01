@@ -1,33 +1,102 @@
 # Student Course & Grade Portal
 
-A menu-driven console application built with **Java (JDBC)** and **MySQL** to manage students, courses, enrollments, grades, and weighted GPA calculations.
+A menu-driven Java console application for managing students, courses, enrolments and grades. It uses JDBC to connect to MySQL and calculates a student's credit-weighted GPA from recorded course grade points.
+
+<p align="center">
+  <img width="900" src="https://github.com/user-attachments/assets/d22f03ec-c42d-4d9e-a853-6cda5e47e70a" alt="Student Course and Grade Portal console demo" />
+</p>
 
 ## Features
-- View and add students
-- View and add courses (with credit weights)
-- Enroll students in courses (prevents duplicate enrollments via unique constraint)
-- Assign or update grades and grade points
-- View a student's full transcript and calculated weighted GPA
 
-## Tech Stack
-- **Language:** Java
-- **Database:** MySQL
-- **Connectivity:** JDBC (`mysql-connector-j`)
+- View and add student records.
+- View and add courses with credit values.
+- Enrol students in courses.
+- Prevent duplicate enrolments through a database uniqueness constraint.
+- Assign or update course grades and grade points.
+- View a student's transcript.
+- Calculate credit-weighted GPA from course credits and grade points.
 
-## Demo Screenshot
-<img width="1917" height="1011" alt="Screenshot 2026-12-20 210855" src="https://github.com/user-attachments/assets/d22f03ec-c42d-4d9e-a853-6cda5e47e70a" />
+## Technology
 
-## Project Structure
+- Java
+- MySQL
+- JDBC
+- MySQL Connector/J
+
+## Database design
+
+The schema creates a `student_portal` database with three related tables:
+
+- `students` — student identity and department.
+- `courses` — course code, name and credit value.
+- `enrollments` — student/course relationship, grade and grade points.
+
+Foreign keys maintain referential integrity. A unique constraint on `(student_id, course_id)` prevents the same student from being enrolled in the same course twice.
+
+## Prerequisites
+
+- JDK 17 or a compatible newer JDK.
+- MySQL Server.
+- MySQL Connector/J JAR.
+
+## Setup
+
+### 1. Create the database
+
+Run the supplied SQL script in MySQL Workbench or the MySQL command line:
+
+```sql
+SOURCE schema.sql;
+```
+
+The script creates the database, tables and sample records.
+
+### 2. Configure the database connection
+
+The connection settings are in `src/DBConnection.java`. The current configuration connects to:
+
+- URL: `jdbc:mysql://localhost:3306/student_portal`
+- User: `root`
+- Password: read from the `DB_PASSWORD` environment variable.
+
+Set `DB_PASSWORD` in your terminal or IDE run configuration. Do not hard-code or commit a real database password.
+
+### 3. Add MySQL Connector/J
+
+Place the MySQL Connector/J JAR in the project `lib/` directory. The JAR is not committed to this repository.
+
+### 4. Compile and run
+
+From the project root, using the connector JAR in `lib`:
+
+**Windows PowerShell:**
+
+```powershell
+javac -cp ".;lib/mysql-connector-j-<version>.jar" -d out src/DBConnection.java src/Main.java
+java -cp "out;lib/mysql-connector-j-<version>.jar" Main
+```
+
+**macOS / Linux:**
+
+```bash
+javac -cp ".:lib/mysql-connector-j-<version>.jar" -d out src/DBConnection.java src/Main.java
+java -cp "out:lib/mysql-connector-j-<version>.jar" Main
+```
+
+Replace `<version>` with the version of the Connector/J JAR you downloaded.
+
+## Project structure
+
 ```text
-Student-Course-Grade-Portal/
-├── images/
-│   └── demo.png
-├── lib/                 # Place mysql-connector-j-26.10.0.jar here (gitignored)
+student-course-grade-portal/
 ├── src/
 │   ├── DBConnection.java
 │   └── Main.java
-├── .gitignore
-├── README.md
-└── schema.sql
+├── schema.sql
+├── lib/              # Add the Connector/J JAR locally
+└── README.md
+```
 
+## Author
 
+Dhanabalaji J
